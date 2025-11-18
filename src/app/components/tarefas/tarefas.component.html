@@ -1,0 +1,12 @@
+<h2>Lista de Tarefas</h2>
+
+<input type="text" [(ngModel)]="titulo" placeholder="Digite a tarefa">
+<button (click)="adicionarTarefa()">Adicionar</button>
+
+<ul>
+  <li *ngFor="let tarefa of tarefas">
+    {{ tarefa.titulo }}
+    <button (click)="deletarTarefa(tarefa.id)">Excluir</button>
+  </li>
+</ul>
+

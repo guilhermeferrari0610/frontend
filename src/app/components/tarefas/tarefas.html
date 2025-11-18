@@ -1,0 +1,16 @@
+<h2>To-Do List</h2>
+
+<form (ngSubmit)="adicionar()">
+  <input [(ngModel)]="novoTitulo" name="titulo" placeholder="Digite a tarefa" required>
+  <button type="submit">Adicionar</button>
+</form>
+
+<ul>
+  <li *ngFor="let tarefa of tarefas">
+    <input type="checkbox" [checked]="tarefa.concluida" (change)="alterarStatus(tarefa)">
+    <span [style.textDecoration]="tarefa.concluida ? 'line-through' : 'none'">
+      {{ tarefa.titulo }}
+    </span>
+    <button (click)="excluir(tarefa)">Excluir</button>
+  </li>
+</ul>
